@@ -33,6 +33,19 @@ const projects = [
     order: 2,
   },
   {
+    id: "devlog",
+    name: "DevLog",
+    description:
+      "A public developer journal: build notes, lessons learned and progress from the things I'm making.",
+    category: "DEVELOPER JOURNAL",
+    tags: ["BLOG", "BUILD LOG", "WEB"],
+    url: "https://devlog.ayushrathour.site",
+    status: "live",
+    featured: false,
+    visible: true,
+    order: 3,
+  },
+  {
     id: "python-utilities",
     name: "Python Utilities",
     description:
@@ -43,7 +56,7 @@ const projects = [
     status: "live",
     featured: false,
     visible: true,
-    order: 3,
+    order: 4,
   },
   {
     id: "c-projects",
@@ -56,7 +69,7 @@ const projects = [
     status: "live",
     featured: false,
     visible: true,
-    order: 4,
+    order: 5,
   },
 ];
 
@@ -78,6 +91,16 @@ const escapeHTML = (value = "") =>
         "'": "&#039;",
       })[character],
   );
+
+function hostOf(url) {
+  try {
+    const { hostname, pathname } = new URL(url);
+    const path = pathname.replace(/\/$/, "");
+    return hostname.replace(/^www\./, "") + path;
+  } catch {
+    return "";
+  }
+}
 
 function statusMarkup(status) {
   const labels = {
@@ -105,7 +128,8 @@ function renderProjects() {
         .join("");
 
       return `
-      <a class="project-card" href="${escapeHTML(project.url)}"
+      <a class="project-card${project.featured ? " is-featured" : ""}" href="${escapeHTML(project.url)}"
+         style="--i:${index}"
          target="_blank" rel="noopener noreferrer"
          aria-label="Explore ${escapeHTML(project.name)} (opens in a new tab)">
         <div class="project-top">
@@ -117,6 +141,7 @@ function renderProjects() {
           <span class="project-arrow" aria-hidden="true">↗</span>
         </div>
         <p>${escapeHTML(project.description)}</p>
+        <span class="project-host">${escapeHTML(hostOf(project.url))}</span>
         <div class="card-bottom">
           <div class="tags">${tags}</div>
           ${project.featured ? statusMarkup(project.status) : ""}
@@ -160,3 +185,13 @@ async function copyPageLink() {
 year.textContent = new Date().getFullYear();
 renderProjects();
 copyButton.addEventListener("click", copyPageLink);
+
+/* Soft spotlight that follows the pointer over a card (mouse/pen only) */
+projectList.addEventListener("pointermove", (event) => {
+  if (event.pointerType === "touch") return;
+  const card = event.target.closest(".project-card");
+  if (!card) return;
+  const rect = card.getBoundingClientRect();
+  card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+  card.style.setProperty("--my", `${event.clientY - rect.top}px`);
+});

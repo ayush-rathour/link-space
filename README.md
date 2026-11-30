@@ -51,7 +51,9 @@ The page is organized around one job: get a visitor from my bio to the right pro
 **Content**
 
 - Projects rendered dynamically from one `projects` array
-- Featured project highlighting
+- Featured project highlighting (full-width card)
+- Staggered entrance animation, pointer spotlight on cards and a domain line under each project
+- Skip-to-content link for keyboard users
 - Project status labels: live, in development, archived
 - Hide or archive a project without deleting its data
 - Social profile links with inline SVG icons

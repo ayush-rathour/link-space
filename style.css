@@ -386,10 +386,12 @@ h2 span {
     background 0.2s;
 }
 
-.project-card:hover {
-  transform: translateY(-2px);
-  background: var(--panel-hover);
-  border-color: rgba(255, 120, 79, 0.42);
+@media (hover: hover) {
+  .project-card:hover {
+    transform: translateY(-2px);
+    background: var(--panel-hover);
+    border-color: rgba(255, 120, 79, 0.42);
+  }
 }
 
 .project-card:focus-visible,
@@ -831,5 +833,177 @@ h2 span {
 
   .intro-bottom {
     margin-left: 0;
+  }
+}
+
+/* ===== UI/UX UPGRADE ===== */
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  z-index: 10;
+  padding: 10px 14px;
+  background: var(--accent);
+  color: #10100f;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Soft ambient glow behind the header */
+body {
+  background:
+    radial-gradient(
+      620px 300px at 50% -80px,
+      rgba(255, 120, 79, 0.09),
+      transparent 70%
+    ),
+    var(--bg);
+  background-repeat: no-repeat;
+}
+
+/* Featured project spans the full row so the grid never leaves a gap */
+.project-card.is-featured {
+  grid-column: 1 / -1;
+  min-height: 200px;
+  background:
+    linear-gradient(135deg, rgba(255, 120, 79, 0.07), transparent 55%),
+    var(--panel);
+  border-color: rgba(255, 120, 79, 0.28);
+}
+
+.project-card.is-featured h3 {
+  font-size: 32px;
+}
+
+.project-card.is-featured p {
+  max-width: 440px;
+}
+
+/* Pointer spotlight */
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(255, 120, 79, 0.11),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .project-card:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Domain line under description */
+.project-host {
+  margin-top: 10px;
+  font: 11px var(--mono);
+  letter-spacing: 0.02em;
+  color: #77746c;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-card:hover .project-host {
+  color: var(--accent);
+}
+
+.project-card:hover .project-host,
+.project-host {
+  transition: color 0.2s;
+}
+
+/* Live status pulse */
+.status.live .status-dot,
+.page-label i {
+  box-shadow: 0 0 0 0 rgba(169, 201, 154, 0.5);
+  animation: pulse 2.4s ease-out infinite;
+}
+
+@keyframes pulse {
+  70% {
+    box-shadow: 0 0 0 6px rgba(169, 201, 154, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(169, 201, 154, 0);
+  }
+}
+
+/* Staggered entrance */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.intro,
+.social-strip,
+.section-heading {
+  animation: rise 0.5s ease both;
+}
+
+.social-strip {
+  animation-delay: 0.08s;
+}
+
+.section-heading {
+  animation-delay: 0.14s;
+}
+
+.project-card {
+  animation: rise 0.5s ease both;
+  animation-delay: calc(0.18s + var(--i, 0) * 0.07s);
+}
+
+/* Better text contrast for small muted labels */
+.social-note,
+.section-side-note,
+.footer {
+  color: #9a978d;
+}
+
+.social-links a {
+  min-height: 44px;
+}
+
+@media (max-width: 600px) {
+  .project-card.is-featured {
+    min-height: 0;
+  }
+
+  .project-card.is-featured h3 {
+    font-size: 28px;
+  }
+
+  .project-host {
+    margin-top: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro,
+  .social-strip,
+  .section-heading,
+  .project-card {
+    animation: none !important;
   }
 }
