@@ -1,16 +1,23 @@
 /*
-  LINK SPACE - project content
-  Add or edit projects here. Keep order values unique.
-  status: "live" | "development" | "archived"
-  Set visible: false to hide a project without deleting its data.
+  Link Space: project data and page behavior
+
+  Project fields:
+  - order: display position (unique); groups follow their first project
+  - status: "live" | "demo" | "source_code" | "development" | "archived"
+  - featured: adds the featured marker to the card
+  - visible: false hides a project without deleting it
+  Projects with status "archived" are also hidden.
 */
 
 const projects = [
   {
     id: "noviq",
+    group: "Products",
     name: "NOVIQ",
     description:
       "Guides, systems and resources to help you learn, build and create.",
+    category: "DIGITAL RESOURCE STORE",
+    tags: ["PRODUCT", "EDUCATION", "WEB"],
     category: "DIGITAL RESOURCE STORE",
     tags: ["PRODUCT", "EDUCATION", "WEB"],
     url: "https://noviq.ayushrathour.site",
@@ -21,9 +28,12 @@ const projects = [
   },
   {
     id: "fintrack",
+    group: "Products",
     name: "FinTrack",
     description:
       "A privacy-first way to track expenses, budgets and money habits.",
+    category: "PERSONAL FINANCE",
+    tags: ["FINANCE", "PWA", "OFFLINE"],
     category: "PERSONAL FINANCE",
     tags: ["FINANCE", "PWA", "OFFLINE"],
     url: "https://fintrack.ayushrathour.site",
@@ -33,43 +43,68 @@ const projects = [
     order: 2,
   },
   {
+    id: "plainly",
+    group: "Writing",
+    name: "Plainly",
+    description:
+      "Clear explanations of complex ideas: stripped of jargon, written for people who just want to understand.",
+    category: "EDITORIAL",
+    tags: ["WRITING", "EXPLAINERS", "WEB"],
+    category: "EDITORIAL",
+    tags: ["WRITING", "EXPLAINERS", "WEB"],
+    url: "https://plainly.ayushrathour.site",
+    status: "live",
+    featured: true,
+    visible: true,
+    order: 3,
+  },
+  {
     id: "devlog",
+    group: "Writing",
     name: "DevLog",
     description:
       "A public developer journal: build notes, lessons learned and progress from the things I'm making.",
     category: "DEVELOPER JOURNAL",
     tags: ["BLOG", "BUILD LOG", "WEB"],
+    category: "DEVELOPER JOURNAL",
+    tags: ["BLOG", "BUILD LOG", "WEB"],
     url: "https://devlog.ayushrathour.site",
-    status: "live",
-    featured: false,
-    visible: true,
-    order: 3,
-  },
-  {
-    id: "python-utilities",
-    name: "Python Utilities",
-    description:
-      "Practical Python command-line tools, from calculators to automation scripts.",
-    category: "PYTHON CLI TOOLS",
-    tags: ["PYTHON", "CLI", "AUTOMATION"],
-    url: "https://github.com/ayush-rathour/python-projects",
-    status: "live",
+    status: "demo",
     featured: false,
     visible: true,
     order: 4,
   },
   {
+    id: "python-utilities",
+    group: "Code",
+    name: "Python Utilities",
+    description:
+      "Practical Python command-line tools, from calculators to automation scripts.",
+    category: "PYTHON CLI TOOLS",
+    tags: ["PYTHON", "CLI", "AUTOMATION"],
+    category: "PYTHON CLI TOOLS",
+    tags: ["PYTHON", "CLI", "AUTOMATION"],
+    url: "https://github.com/ayush-rathour/python-projects",
+    status: "source_code",
+    featured: false,
+    visible: true,
+    order: 5,
+  },
+  {
     id: "c-projects",
+    group: "Code",
     name: "C Projects",
     description:
       "C programs focused on problem-solving, logic and core fundamentals.",
     category: "C PROGRAMMING",
     tags: ["C", "LOGIC", "PROGRAMMING"],
+    category: "C PROGRAMMING",
+    tags: ["C", "LOGIC", "PROGRAMMING"],
     url: "https://github.com/ayush-rathour/c-projects",
-    status: "live",
+    status: "source_code",
     featured: false,
     visible: true,
-    order: 5,
+    order: 6,
   },
 ];
 
@@ -92,19 +127,11 @@ const escapeHTML = (value = "") =>
       })[character],
   );
 
-function hostOf(url) {
-  try {
-    const { hostname, pathname } = new URL(url);
-    const path = pathname.replace(/\/$/, "");
-    return hostname.replace(/^www\./, "") + path;
-  } catch {
-    return "";
-  }
-}
-
 function statusMarkup(status) {
   const labels = {
     live: "LIVE",
+    demo: "DEMO",
+    source_code: "SOURCE CODE",
     development: "IN DEVELOPMENT",
     archived: "ARCHIVED",
   };
@@ -121,33 +148,33 @@ function renderProjects() {
 
   projectCount.textContent = `(${String(visibleProjects.length).padStart(2, "0")})`;
 
-  projectList.innerHTML = visibleProjects
-    .map((project, index) => {
-      const tags = (project.tags || [])
-        .map((tag) => `<span>${escapeHTML(tag)}</span>`)
-        .join("");
-
-      return `
+  const card = (project) => `
       <a class="project-card${project.featured ? " is-featured" : ""}" href="${escapeHTML(project.url)}"
-         style="--i:${index}"
-         target="_blank" rel="noopener noreferrer"
-         aria-label="Explore ${escapeHTML(project.name)} (opens in a new tab)">
+         target="_blank" rel="noopener noreferrer">
         <div class="project-top">
-          <span class="project-meta">${String(index + 1).padStart(2, "0")} / ${escapeHTML(project.category)}</span>
-          ${project.featured ? '<span class="featured-label">✳ FEATURED</span>' : statusMarkup(project.status)}
+          <span class="project-meta">${escapeHTML(project.category)}</span>
+          ${statusMarkup(project.status)}
         </div>
         <div class="project-title-row">
-          <h3>${escapeHTML(project.name)}</h3>
+          <h3>${escapeHTML(project.name)}${project.featured ? " ✳" : ""}</h3>
           <span class="project-arrow" aria-hidden="true">↗</span>
         </div>
         <p>${escapeHTML(project.description)}</p>
-        <span class="project-host">${escapeHTML(hostOf(project.url))}</span>
-        <div class="card-bottom">
-          <div class="tags">${tags}</div>
-          ${project.featured ? statusMarkup(project.status) : ""}
-        </div>
+        <span class="project-host">${escapeHTML(project.url.replace("https://", ""))}</span>
+        <div class="tags">${project.tags.map((tag) => `<span>${escapeHTML(tag)}</span>`).join("")}</div>
       </a>`;
-    })
+
+  // Group projects, ordered by each group's first entry
+  const groups = [...new Set(visibleProjects.map((project) => project.group))];
+  projectList.innerHTML = groups
+    .map(
+      (group) => `
+      <h3 class="group-title">${escapeHTML(group)}</h3>
+      ${visibleProjects
+        .filter((project) => project.group === group)
+        .map(card)
+        .join("")}`,
+    )
     .join("");
 }
 
@@ -185,13 +212,3 @@ async function copyPageLink() {
 year.textContent = new Date().getFullYear();
 renderProjects();
 copyButton.addEventListener("click", copyPageLink);
-
-/* Soft spotlight that follows the pointer over a card (mouse/pen only) */
-projectList.addEventListener("pointermove", (event) => {
-  if (event.pointerType === "touch") return;
-  const card = event.target.closest(".project-card");
-  if (!card) return;
-  const rect = card.getBoundingClientRect();
-  card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
-  card.style.setProperty("--my", `${event.clientY - rect.top}px`);
-});

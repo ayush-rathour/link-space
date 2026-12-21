@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Basic metadata -->
+    <!-- Document metadata -->
     <meta charset="UTF-8" />
     <meta
       name="viewport"
@@ -17,16 +17,17 @@
 
     <meta name="author" content="Ayush Rathour" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#10100f" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#f2f6fc" />
+    <meta name="color-scheme" content="light" />
 
-    <!-- Canonical URL: replace with your deployed Link Space URL -->
+    <!-- Canonical URL -->
     <link rel="canonical" href="https://links.ayushrathour.site/" />
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <!-- Favicon and Apple touch icon -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2" />
 
-    <!-- Open Graph / Social Sharing -->
+    <!-- Open Graph (link previews) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="AR.dev - Link Space" />
     <meta property="og:title" content="Ayush Rathour - Link Space" />
@@ -44,7 +45,7 @@
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:alt" content="Ayush Rathour - AR.dev Link Space" />
 
-    <!-- Twitter / X Card -->
+    <!-- X (Twitter) card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Ayush Rathour - Link Space" />
     <meta
@@ -60,17 +61,18 @@
       content="Ayush Rathour - AR.dev Link Space"
     />
 
-    <!-- Fonts -->
+    <!-- Google Fonts: Caveat and Space Grotesk -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Stylesheet -->
+    <!-- Stylesheets: page theme, then window and dock UI -->
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="window.css" />
   </head>
   <body>
     <a class="skip-link" href="#projects-title">Skip to projects</a>
@@ -85,8 +87,7 @@
             class="copy-button"
             id="copy-page"
             type="button"
-            aria-label="Copy Link Space URL"
-            title="Copy page link"
+            aria-label="Share this page"
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <rect x="8" y="8" width="12" height="12" rx="2"></rect>
@@ -101,7 +102,13 @@
 
       <section class="intro" aria-labelledby="intro-title">
         <div class="identity">
-          <div class="avatar" aria-hidden="true">AR<span></span></div>
+          <img
+            class="avatar"
+            src="assets/avatar.svg"
+            alt=""
+            width="96"
+            height="96"
+          />
           <div>
             <p class="eyebrow">INDEPENDENT DEVELOPER <b>·</b> INDIA</p>
             <h1 id="intro-title">Ayush <span>Rathour.</span></h1>
@@ -109,8 +116,7 @@
         </div>
         <div class="intro-bottom">
           <p class="intro-copy">
-            I build useful things for the web -<br class="desktop-break" />
-            products, tools and experiments.
+            I build useful things for the web - products, tools and experiments.
           </p>
           <a
             class="portfolio-link"
@@ -128,10 +134,6 @@
       </section>
 
       <section class="social-strip" aria-label="Social profiles">
-        <div class="social-heading">
-          <span class="eyebrow">FIND ME ON</span>
-          <span class="social-note">Around the internet</span>
-        </div>
         <nav class="social-links">
           <a
             href="https://www.instagram.com/ayushrathourrr"
@@ -143,8 +145,8 @@
               ><svg viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="5" />
                 <circle cx="12" cy="12" r="4" />
-                <path d="M17.5 6.5h.01" /></svg></span
-            ><span>Instagram</span><span class="out-arrow">↗</span>
+                <path d="M17.5 6.5h.01" /></svg
+            ></span>
           </a>
           <a
             href="https://github.com/ayush-rathour"
@@ -156,8 +158,32 @@
               ><svg viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"
-                /></svg></span
-            ><span>GitHub</span><span class="out-arrow">↗</span>
+                /></svg
+            ></span>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/ayushrathourrr"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          >
+            <span class="social-symbol linkedin"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <path
+                  d="M8 11v6M8 7h.01M12 17v-6m0 2.5c1-3 5-3.5 5 .5v3"
+                /></svg
+            ></span>
+          </a>
+          <a
+            href="mailto:ayushrathour.dev@gmail.com"
+            aria-label="Email ayushrathour.dev@gmail.com"
+          >
+            <span class="social-symbol email"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" /></svg
+            ></span>
           </a>
         </nav>
       </section>
@@ -165,12 +191,10 @@
       <section class="projects" aria-labelledby="projects-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">A FEW THINGS I'VE MADE</p>
             <h2 id="projects-title">
-              Selected work <span id="project-count">(05)</span>
+              Selected work <span id="project-count">(06)</span>
             </h2>
           </div>
-          <span class="section-side-note">PROJECTS <i>↘</i></span>
         </div>
         <div class="project-list" id="project-list" aria-live="polite">
           <noscript>
@@ -182,6 +206,9 @@
             >
             <a class="project-card" href="https://devlog.ayushrathour.site"
               ><h3>DevLog</h3></a
+            >
+            <a class="project-card" href="https://plainly.ayushrathour.site"
+              ><h3>Plainly</h3></a
             >
             <a
               class="project-card"
@@ -204,5 +231,6 @@
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </main>
     <script src="script.js"></script>
+    <script src="window.js"></script>
   </body>
 </html>

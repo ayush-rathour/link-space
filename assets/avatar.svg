@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Cartoon avatar">
+<defs><clipPath id="c"><circle cx="100" cy="100" r="94"/></clipPath></defs>
+<circle cx="100" cy="100" r="94" fill="#ffe45c"/>
+<g clip-path="url(#c)" stroke="#1b2a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#24406b" d="M30 200c3-30 25-42 48-47h44c23 5 45 17 48 47z"/>
+<path fill="#d9925c" d="M83 128v27q17 17 34 0v-27z"/>
+<path fill="none" d="M80 154q20 22 40 0M92 169l-3 17M108 169l3 17"/>
+<g fill="#eaa772"><circle cx="58" cy="97" r="10"/><circle cx="142" cy="97" r="10"/>
+<path d="M60 70q0-34 40-34t40 34v30c0 24-22 43-40 43s-40-19-40-43z"/></g>
+<path fill="#1b2140" d="M59 93C44 68 49 42 72 36q8-18 34-14 17-7 27 6 22 8 17 34-1 17-9 31l-5-28q-7-9-9-17-24 17-53 11-9 6-10 17z"/>
+<path fill="none" stroke="#5b79b5" d="M80 36q18-12 40-5M125 38q12 4 15 15"/>
+<path fill="none" d="M72 80q10-7 20-2M108 78q10-5 20 2M101 93l-4 18h7"/>
+<g fill="#1b2a4a" stroke="none"><circle cx="82" cy="93" r="5"/><circle cx="118" cy="93" r="5"/></g>
+<g fill="#fff" stroke="none"><circle cx="84" cy="91" r="1.6"/><circle cx="120" cy="91" r="1.6"/></g>
+<path fill="#fff" d="M80 119q20 6 40 0-4 17-20 17t-20-17z"/>
+</g>
+<circle cx="100" cy="100" r="94" fill="none" stroke="#1b2a4a" stroke-width="4"/>
+<path fill="none" stroke="#1b2a4a" stroke-width="3" stroke-linecap="round" d="M20 45Q50 1 105 3M181 153q-28 42-79 45"/>
+</svg>

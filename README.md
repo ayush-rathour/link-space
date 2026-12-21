@@ -42,7 +42,7 @@ The page is organized around one job: get a visitor from my bio to the right pro
 
 **Design**
 
-- Minimal, premium dark theme with a single orange accent
+- Light notebook theme with compact, grouped project cards
 - Fully responsive layout with breakpoints for tablet, mobile and small phones (down to 320px)
 - Readable type sizes on phones, with at least 44px tall tap targets for the main links
 - Pressed-state feedback when a card or button is tapped
@@ -52,7 +52,9 @@ The page is organized around one job: get a visitor from my bio to the right pro
 
 - Projects rendered dynamically from one `projects` array
 - Featured project highlighting (full-width card)
-- Staggered entrance animation, pointer spotlight on cards and a domain line under each project
+- Links open in draggable, resizable desktop style windows with a dock (`window.js`, `window.css`); GitHub repos and files can be browsed through its public API, and sites that block framing get a card. On phones and small screens only GitHub links use windows; other links open normally
+- Projects grouped by type (Products, Writing, Code)
+- LinkedIn and email contact links
 - Skip-to-content link for keyboard users
 - Project status labels: live, in development, archived
 - Hide or archive a project without deleting its data
@@ -70,13 +72,13 @@ The page is organized around one job: get a visitor from my bio to the right pro
 
 ## Tech stack
 
-| Layer    | Technology                                  |
-| -------- | ------------------------------------------- |
-| Markup   | HTML5                                       |
-| Styling  | CSS3 (custom properties, grid, flexbox)     |
-| Behavior | Vanilla JavaScript (ES6+)                   |
-| Fonts    | Space Grotesk and DM Mono, via Google Fonts |
-| Hosting  | Cloudflare Pages                            |
+| Layer    | Technology                                 |
+| -------- | ------------------------------------------ |
+| Markup   | HTML5                                      |
+| Styling  | CSS3 (custom properties, grid, flexbox)    |
+| Behavior | Vanilla JavaScript (ES6+)                  |
+| Fonts    | Space Grotesk and Caveat, via Google Fonts |
+| Hosting  | Cloudflare Pages                           |
 
 ## Project structure
 
@@ -85,9 +87,13 @@ link-space/
 ├── index.html        # Page structure, metadata, social links
 ├── style.css         # All styling and responsive rules
 ├── script.js         # Projects data, rendering, copy-link feature
+├── window.js         # macOS style link window
+├── window.css        # Window styling
 ├── README.md
 └── assets/
     ├── favicon.svg   # Site icon
+    ├── apple-touch-icon.png  # Home screen icon
+    ├── avatar.svg    # Profile picture
     └── og-image.png  # Social sharing preview (1200×630)
 ```
 
@@ -124,15 +130,16 @@ All project content lives in the `projects` array at the top of `script.js`. To 
 ```javascript
 {
   id: "my-new-project",
+  group: "Products",
   name: "My New Project",
   description: "One short sentence about what it does.",
   category: "WEB APP",
-  tags: ["WEB", "TOOL", "OPEN SOURCE"],
+  tags: ["WEB", "TOOL"],
   url: "https://example.com",
   status: "live",
   featured: false,
   visible: true,
-  order: 5,
+  order: 7,
 }
 ```
 
@@ -144,9 +151,10 @@ The page sorts by `order`, so you can reorder projects by changing those numbers
 | ------------- | -------- | -------------------------------------------------------------------------- |
 | `id`          | string   | Unique identifier. Use lowercase letters and hyphens.                      |
 | `name`        | string   | Project title shown on the card.                                           |
+| `group`       | string   | Section heading the project appears under.                                 |
 | `description` | string   | One or two short lines. Shorter reads better on mobile.                    |
-| `category`    | string   | Small label at the top of the card. Shown in uppercase style.              |
-| `tags`        | string[] | Up to three short keywords shown at the bottom of the card.                |
+| `category`    | string   | Small label at the top of the card.                                        |
+| `tags`        | string[] | Up to three short keywords.                                                |
 | `url`         | string   | Destination link. Opens in a new tab.                                      |
 | `status`      | string   | `"live"`, `"development"` or `"archived"`.                                 |
 | `featured`    | boolean  | Shows the "Featured" label and moves the status to the bottom of the card. |
@@ -171,18 +179,15 @@ The portfolio link is the `<a class="portfolio-link">` element in the intro sect
 
 Theme values are CSS custom properties at the top of `style.css`:
 
-| Variable        | Default   | Used for                          |
-| --------------- | --------- | --------------------------------- |
-| `--bg`          | `#10100f` | Page background                   |
-| `--panel`       | `#181816` | Card background                   |
-| `--panel-hover` | `#1e1e1a` | Card hover and pressed state      |
-| `--text`        | `#f1eee7` | Main text                         |
-| `--muted`       | `#929087` | Secondary text                    |
-| `--soft`        | `#b8b4aa` | Descriptions                      |
-| `--accent`      | `#ff784f` | Highlights, arrows, hover borders |
-| `--green`       | `#a9c99a` | Live status and online dot        |
+| Variable | Default   | Used for                    |
+| -------- | --------- | --------------------------- |
+| `--ink`  | `#1b2a4a` | Text and borders            |
+| `--red`  | `#c02f34` | Headings and focus outlines |
+| `--y`    | `#ffe45c` | Yellow cards and highlights |
+| `--g`    | `#bbe8cf` | Green cards and avatar      |
+| `--p`    | `#ffd0d0` | Pink cards                  |
 
-Fonts are set with `--sans` (Space Grotesk) and `--mono` (DM Mono). If you change them, update the Google Fonts `<link>` in `index.html` as well.
+Fonts are Space Grotesk and Caveat, set directly in `style.css`. If you change them, update the Google Fonts `<link>` in `index.html` as well.
 
 ### SEO and social sharing
 

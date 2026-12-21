@@ -1,0 +1,730 @@
+/* Desktop-style windows and dock, on the notebook paper theme */
+.win,
+.dock {
+  --paper:
+    linear-gradient(#d3deee 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, #d3deee 1px, transparent 1px) 0 0 / 28px 28px,
+    #f2f6fc;
+  --line: #c3cee2;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  color: var(--ink);
+}
+.win {
+  position: fixed;
+  left: var(--x);
+  top: var(--y-pos);
+  width: var(--w, min(820px, calc(100vw - 32px)));
+  height: var(--h, 620px);
+  max-width: calc(100vw - 16px);
+  max-height: calc(
+    100dvh - var(--y-pos) - 96px - env(safe-area-inset-bottom, 0px)
+  );
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgb(27 42 74 / 0.18);
+}
+.win.is-front {
+  box-shadow: 0 24px 64px rgb(27 42 74 / 0.34);
+}
+.win[hidden],
+.dock[hidden],
+.win [hidden] {
+  display: none !important;
+}
+.win:focus-visible {
+  outline: none; /* The front window is already marked by its colored title bar */
+}
+/* Full screen: covers the whole viewport, including the dock area */
+.win.zoomed {
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+}
+html.has-zoomed {
+  overflow: hidden;
+}
+.win.is-dragging {
+  user-select: none;
+}
+.win.is-dragging iframe,
+.win:not(.is-front) .win-site {
+  pointer-events: none; /* Back windows: the first click only brings them to the front */
+}
+.win button,
+.dock button {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.win h2 {
+  font-size: 26px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+/* Title bar and toolbar */
+.win-bar {
+  display: grid;
+  grid-template-columns: 84px 1fr 84px;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 10px;
+  background: var(--note);
+  border-bottom: 1.5px solid var(--ink);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.is-dragging .win-bar {
+  cursor: grabbing;
+}
+.win:not(.is-front) .win-bar {
+  background: #e8edf7;
+}
+.win .ico,
+.dock .ico {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.win-lights {
+  display: flex;
+  gap: 8px;
+}
+.win .win-lights button {
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgb(0 0 0 / 0.25);
+  border-radius: 50%;
+}
+.win-lights .close {
+  background: #ff5f57;
+}
+.win-lights .min {
+  background: #febc2e;
+}
+.win-lights .zoom {
+  background: #28c840;
+}
+.win .win-lights .ico {
+  width: 11px;
+  height: 11px;
+  stroke-width: 3.5;
+  opacity: 0;
+}
+.win .win-lights:hover .ico,
+.win .win-lights button:focus-visible .ico {
+  opacity: 0.7;
+}
+.win-title {
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.win-tools {
+  display: flex;
+  gap: 6px;
+  padding: 6px 8px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.win-tools button,
+.win-tools a {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.win-tools button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.win-address {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 12px;
+  font-size: 12px;
+  line-height: 22px;
+  background: #f2f6fc;
+  border-radius: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.win-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+}
+.win-body:has(> .win-site) {
+  overflow: hidden;
+}
+.win-site {
+  position: relative;
+  display: block;
+  /* --frame-fix is set by window.js for local preview only */
+  width: calc(100% * var(--frame-fix, 1));
+  height: calc(100% * var(--frame-fix, 1));
+  border: 0;
+}
+.win-loading {
+  position: absolute;
+  inset: 40% 12px auto;
+  text-align: center;
+  font:
+    500 22px Caveat,
+    cursive;
+}
+/* Invisible resize handles on edges and corners */
+.win-edge {
+  position: absolute;
+  z-index: 5;
+  touch-action: none;
+}
+.win-edge.n,
+.win-edge.s {
+  left: 12px;
+  right: 12px;
+  height: 6px;
+  cursor: ns-resize;
+}
+.win-edge.e,
+.win-edge.w {
+  top: 12px;
+  bottom: 12px;
+  width: 6px;
+  cursor: ew-resize;
+}
+.win-edge.n {
+  top: 0;
+}
+.win-edge.s {
+  bottom: 0;
+}
+.win-edge.e {
+  right: 0;
+}
+.win-edge.w {
+  left: 0;
+}
+.win-edge.ne,
+.win-edge.nw,
+.win-edge.se,
+.win-edge.sw {
+  width: 12px;
+  height: 12px;
+}
+.win-edge.ne {
+  top: 0;
+  right: 0;
+  cursor: nesw-resize;
+}
+.win-edge.sw {
+  bottom: 0;
+  left: 0;
+  cursor: nesw-resize;
+}
+.win-edge.nw {
+  top: 0;
+  left: 0;
+  cursor: nwse-resize;
+}
+.win-edge.se {
+  bottom: 0;
+  right: 0;
+  cursor: nwse-resize;
+}
+.zoomed .win-edge {
+  display: none;
+}
+.win-note {
+  width: min(400px, calc(100% - 32px));
+  margin: 48px auto;
+  padding: 26px;
+  text-align: center;
+  background: var(--y);
+  border-radius: 18px;
+  transform: rotate(-0.7deg);
+  overflow-wrap: anywhere;
+}
+.win-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+.win .win-button {
+  font-size: 14px;
+  color: #fff;
+  background: var(--ink);
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 18px;
+}
+
+/* GitHub views */
+.gh {
+  container-type: inline-size;
+  padding: 20px;
+}
+.gh ul {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+.gh-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.gh-head img {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+}
+.gh-search {
+  width: 100%;
+  margin-top: 16px;
+  padding: 10px 16px;
+  font:
+    16px "Space Grotesk",
+    sans-serif;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+}
+.gh .gh-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+}
+.gh-grid li {
+  position: relative;
+  display: flex;
+  background: var(--y);
+  border-radius: 16px;
+  transform: rotate(-0.5deg);
+  transition: transform 0.15s;
+}
+.gh-grid li:nth-child(3n + 2) {
+  background: var(--g);
+  transform: rotate(0.5deg);
+}
+.gh-grid li:nth-child(3n) {
+  background: var(--p);
+  transform: none;
+}
+.gh-grid li:hover {
+  transform: translateY(-2px);
+}
+.win .gh-card {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: inherit;
+}
+.gh-card strong {
+  padding-right: 30px;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+.gh-desc {
+  font-size: 13px;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.gh-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 12px;
+}
+.gh-card .gh-meta {
+  margin-top: auto;
+}
+.gh-lang::before {
+  content: "● ";
+  color: var(--red);
+}
+.win .gh-pop {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  background: rgb(255 255 255 / 0.7);
+  border: 0;
+  border-radius: 8px;
+}
+.gh-empty {
+  margin-top: 16px;
+}
+.gh-tabs {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.win .gh-tabs button {
+  padding: 6px 16px;
+  background: #fff;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+}
+.win .gh-tabs button[aria-pressed="true"] {
+  background: var(--y);
+}
+.gh-repo {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.gh-readme {
+  flex: 1;
+  margin-top: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.gh-files {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.gh-files li + li {
+  border-top: 1px solid #e4eaf5;
+}
+.win .gh-files button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  text-align: left;
+  background: none;
+  border: 0;
+  overflow-wrap: anywhere;
+}
+.win .gh-files button:hover {
+  background: var(--y);
+}
+.win .gh-files .ico-folder {
+  fill: var(--y);
+}
+.gh-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.win .gh-stars .ico {
+  width: 13px;
+  height: 13px;
+}
+.gh-code {
+  padding: 14px;
+  overflow: auto;
+  font-size: 13px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.gh-image {
+  max-width: 100%;
+  margin-top: 14px;
+}
+
+/* Dock */
+.dock {
+  position: fixed;
+  z-index: 1000000;
+  left: 50%;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 10px;
+  width: max-content;
+  max-width: calc(100% - 16px);
+  height: 72px;
+  padding: 0 12px 6px;
+  background: rgb(255 255 255 / 0.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  border: 1px solid rgb(27 42 74 / 0.25);
+  border-radius: 22px;
+  box-shadow:
+    0 10px 30px rgb(27 42 74 / 0.25),
+    inset 0 1px 0 #fff;
+}
+.dock-item {
+  position: relative;
+  flex: 0 1 calc(48px + var(--grow, 0px));
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 0;
+  background: none;
+  border: 0;
+  transition: flex-basis 0.08s;
+}
+.dock-icon {
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background:
+    linear-gradient(rgb(255 255 255 / 0.28), transparent 60%),
+    var(--tile, #1b2a4a);
+  border-radius: 27%;
+  box-shadow:
+    0 3px 8px rgb(27 42 74 / 0.3),
+    inset 0 1px 0 rgb(255 255 255 / 0.4);
+}
+.dock .dock-icon .ico {
+  width: 56%;
+  height: 56%;
+}
+.dock-home .dock-icon {
+  color: var(--ink);
+  background: var(--y);
+}
+.dock-home {
+  margin-right: 6px;
+}
+.dock-home::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: -9px;
+  height: 36px;
+  border-right: 1px solid rgb(27 42 74 / 0.25);
+}
+.dock-label {
+  display: none;
+}
+.dock-item::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 50%;
+}
+.dock-item:not(.dock-home):not(.is-min)::after {
+  background: rgb(27 42 74 / 0.35);
+}
+.dock-item.is-front:not(.is-min)::after {
+  background: var(--red);
+}
+.dock-item.is-min .dock-icon {
+  opacity: 0.6;
+}
+@media (hover: hover) {
+  .dock-item:hover::before,
+  .dock-item:focus-visible::before {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    top: auto;
+    right: auto;
+    height: auto;
+    transform: translateX(-50%);
+    padding: 3px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+    color: #fff;
+    background: var(--ink);
+    border: 0;
+    border-radius: 8px;
+  }
+}
+/* Mouse users on large screens: the dock hides in full screen and returns
+   on hover or keyboard focus. Touch screens keep it visible. */
+@media (min-width: 901px) and (min-height: 521px) and (hover: hover) and (pointer: fine) {
+  .dock {
+    transition: transform 0.2s;
+  }
+  .dock::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 12px;
+  }
+  .has-zoomed .dock:not(:hover):not(:has(:focus-visible)) {
+    transform: translate(-50%, calc(100% + 5px));
+  }
+}
+@media (min-width: 901px) and (min-height: 521px) and (hover: none) {
+  .win.zoomed {
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+}
+.has-dock body {
+  padding-bottom: 96px;
+}
+.has-dock .toast {
+  bottom: 100px;
+  z-index: 1000001;
+}
+
+/* Small or short screens: windows become full sheets, switched from the dock */
+@media (max-width: 900px), (max-height: 520px) {
+  html.has-window {
+    overflow: hidden;
+  }
+  .win,
+  .win.zoomed {
+    right: auto;
+    bottom: auto;
+    border: 1.5px solid var(--ink);
+    left: max(0px, calc(50% - 380px));
+    top: env(safe-area-inset-top, 0px);
+    width: min(100%, 760px);
+    max-width: 100%;
+    height: calc(
+      100dvh - 90px - env(safe-area-inset-top, 0px) -
+        env(safe-area-inset-bottom, 0px)
+    );
+    max-height: none;
+    border-radius: 18px;
+  }
+  .win-bar {
+    grid-template-columns: 88px 1fr 88px;
+    min-height: 52px;
+    padding: 0 8px;
+  }
+  .win-lights {
+    gap: 8px;
+  }
+  .win .win-lights button {
+    width: 40px;
+    height: 40px;
+    background: rgb(255 255 255 / 0.75);
+    border-color: var(--ink);
+  }
+  .win .win-lights .ico {
+    width: 18px;
+    height: 18px;
+    stroke-width: 2.5;
+    opacity: 1;
+  }
+  .win .win-lights .zoom,
+  .win-edge {
+    display: none;
+  }
+  .win-tools button,
+  .win-tools a {
+    width: 40px;
+    height: 40px;
+  }
+  .win-address {
+    line-height: 30px;
+  }
+  .gh {
+    padding: 14px;
+  }
+  .dock {
+    justify-content: safe center;
+    width: calc(100% - 16px);
+    max-width: 520px;
+    overflow-x: auto;
+  }
+  .dock-item {
+    flex: 0 0 52px;
+  }
+  .dock-icon {
+    width: 42px;
+  }
+  .dock-label {
+    display: block;
+    width: 100%;
+    font-size: 10px;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dock-item::after {
+    display: none;
+  }
+  .dock-item.is-front:not(.is-min) .dock-label {
+    color: var(--red);
+    font-weight: 700;
+  }
+}
+/* Short screens: slimmer bars leave more room for content */
+@media (max-height: 520px) {
+  .win,
+  .win.zoomed {
+    height: calc(100dvh - 66px - env(safe-area-inset-bottom, 0px));
+  }
+  .win-bar {
+    min-height: 44px;
+  }
+  .win .win-lights button,
+  .win-tools button,
+  .win-tools a {
+    width: 34px;
+    height: 34px;
+  }
+  .win-address {
+    line-height: 24px;
+  }
+  .dock {
+    height: 54px;
+    bottom: calc(4px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: 4px;
+  }
+  .dock-icon {
+    width: 32px;
+  }
+  .dock-home::before {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gh-grid li,
+  .dock-item {
+    transition: none;
+  }
+}
