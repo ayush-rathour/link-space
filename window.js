@@ -94,6 +94,7 @@
     ["linkedin.com", "linkedin", "#0a66c2"],
     ["mailto:", "mail", "#c02f34"],
     ["//ayushrathour.site", "person", "#1b2a4a"],
+    ["//story.ayushrathour.site", "book", "#c02f34"],
   ];
   const appFor = (url) =>
     APPS.find(([match]) => url.includes(match)) || ["", "globe", "#1b2a4a"];

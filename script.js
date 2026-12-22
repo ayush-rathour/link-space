@@ -38,7 +38,7 @@ const projects = [
     tags: ["FINANCE", "PWA", "OFFLINE"],
     url: "https://fintrack.ayushrathour.site",
     status: "live",
-    featured: false,
+    featured: true,
     visible: true,
     order: 2,
   },

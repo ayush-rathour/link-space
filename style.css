@@ -441,3 +441,33 @@ h3 {
 .tags span {
   border-radius: 999px;
 }
+
+/* Portfolio and story cards, side by side at every width */
+.intro-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.intro-links .portfolio-link + .portfolio-link {
+  transform: rotate(0.5deg);
+}
+.intro-links .portfolio-link:active {
+  transform: scale(0.97);
+}
+@media (max-width: 480px) {
+  .intro-links .portfolio-link {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 12px;
+    line-height: 1.4;
+  }
+}
+
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
