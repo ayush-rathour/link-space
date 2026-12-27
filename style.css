@@ -471,3 +471,26 @@ h3 {
 *::-webkit-scrollbar {
   display: none;
 }
+
+/* Phones: the portfolio and story arrows sit as small corner stickers */
+@media (max-width: 480px) {
+  .intro-links .portfolio-link {
+    position: relative;
+    justify-content: center;
+    padding-top: 16px;
+  }
+  .intro-links .portfolio-icon {
+    position: absolute;
+    top: -8px;
+    right: -6px;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    line-height: 1;
+    background: var(--y);
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+  }
+}

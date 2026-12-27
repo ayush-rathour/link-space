@@ -86,6 +86,7 @@
     ["fintrack.", "wallet", "#16895a"],
     ["plainly.", "pen", "#d9622b"],
     ["devlog.", "book", "#2563c9"],
+    ["techbrief.", "globe", "#0f766e"],
     ["python-projects", "code", "#2f6f9f"],
     ["c-projects", "code", "#56627a"],
     ["github.com/ayush-rathour/", "code", "#6e40c9"],

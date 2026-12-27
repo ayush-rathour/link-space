@@ -11,16 +11,14 @@
 
 const projects = [
   {
-    id: "noviq",
+    id: "techbrief",
     group: "Products",
-    name: "NOVIQ",
+    name: "TechBrief",
     description:
-      "Guides, systems and resources to help you learn, build and create.",
-    category: "DIGITAL RESOURCE STORE",
-    tags: ["PRODUCT", "EDUCATION", "WEB"],
-    category: "DIGITAL RESOURCE STORE",
-    tags: ["PRODUCT", "EDUCATION", "WEB"],
-    url: "https://noviq.ayushrathour.site",
+      "Headlines and short summaries from ten tech publishers, in one quiet place.",
+    category: "TECH NEWS",
+    tags: ["NEWS", "TECH", "WEB"],
+    url: "https://techbrief.ayushrathour.site",
     status: "live",
     featured: true,
     visible: true,
@@ -43,6 +41,22 @@ const projects = [
     order: 2,
   },
   {
+    id: "noviq",
+    group: "Products",
+    name: "NOVIQ",
+    description:
+      "Guides, systems and resources to help you learn, build and create.",
+    category: "DIGITAL RESOURCE STORE",
+    tags: ["PRODUCT", "EDUCATION", "WEB"],
+    category: "DIGITAL RESOURCE STORE",
+    tags: ["PRODUCT", "EDUCATION", "WEB"],
+    url: "https://noviq.ayushrathour.site",
+    status: "live",
+    featured: false,
+    visible: true,
+    order: 3,
+  },
+  {
     id: "plainly",
     group: "Writing",
     name: "Plainly",
@@ -56,7 +70,7 @@ const projects = [
     status: "live",
     featured: true,
     visible: true,
-    order: 3,
+    order: 4,
   },
   {
     id: "devlog",
@@ -72,7 +86,7 @@ const projects = [
     status: "demo",
     featured: false,
     visible: true,
-    order: 4,
+    order: 5,
   },
   {
     id: "python-utilities",
@@ -88,7 +102,7 @@ const projects = [
     status: "source_code",
     featured: false,
     visible: true,
-    order: 5,
+    order: 6,
   },
   {
     id: "c-projects",
@@ -104,7 +118,7 @@ const projects = [
     status: "source_code",
     featured: false,
     visible: true,
-    order: 6,
+    order: 7,
   },
 ];
 
