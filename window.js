@@ -84,6 +84,7 @@
   const APPS = [
     ["noviq.", "bag", "#7c5cff"],
     ["fintrack.", "wallet", "#16895a"],
+    ["readscape.", "book", "#12141a"],
     ["plainly.", "pen", "#d9622b"],
     ["devlog.", "book", "#2563c9"],
     ["techbrief.", "globe", "#0f766e"],
@@ -95,7 +96,6 @@
     ["linkedin.com", "linkedin", "#0a66c2"],
     ["mailto:", "mail", "#c02f34"],
     ["//ayushrathour.site", "person", "#1b2a4a"],
-    ["//story.ayushrathour.site", "book", "#c02f34"],
   ];
   const appFor = (url) =>
     APPS.find(([match]) => url.includes(match)) || ["", "globe", "#1b2a4a"];

@@ -442,14 +442,10 @@ h3 {
   border-radius: 999px;
 }
 
-/* Portfolio and story cards, side by side at every width */
+/* Portfolio card, full width */
 .intro-links {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-.intro-links .portfolio-link + .portfolio-link {
-  transform: rotate(0.5deg);
+  grid-template-columns: minmax(0, 1fr);
 }
 .intro-links .portfolio-link:active {
   transform: scale(0.97);
@@ -472,7 +468,7 @@ h3 {
   display: none;
 }
 
-/* Phones: the portfolio and story arrows sit as small corner stickers */
+/* Phones: the portfolio arrow sits as a small corner sticker */
 @media (max-width: 480px) {
   .intro-links .portfolio-link {
     position: relative;
