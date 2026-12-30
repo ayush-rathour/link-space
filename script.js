@@ -25,6 +25,20 @@ const projects = [
     order: 1,
   },
   {
+    id: "readscape",
+    group: "Products",
+    name: "Readscape",
+    description:
+      "Read PDFs and Wikipedia articles as page-turning books, with a shelf that stays on your device.",
+    category: "PDF READER",
+    tags: ["READING", "PDF", "WEB"],
+    url: "https://readscape.ayushrathour.site",
+    status: "live",
+    featured: true,
+    visible: true,
+    order: 2,
+  },
+  {
     id: "fintrack",
     group: "Products",
     name: "FinTrack",
@@ -36,39 +50,9 @@ const projects = [
     tags: ["FINANCE", "PWA", "OFFLINE"],
     url: "https://fintrack.ayushrathour.site",
     status: "live",
-    featured: true,
-    visible: true,
-    order: 2,
-  },
-  {
-    id: "readscape",
-    group: "Products",
-    name: "Readscape",
-    description:
-      "Read any PDF like a real book, with page turns, bookmarks and a shelf kept on your device.",
-    category: "PDF READER",
-    tags: ["READING", "PDF", "WEB"],
-    url: "https://readscape.ayushrathour.site",
-    status: "live",
     featured: false,
     visible: true,
     order: 3,
-  },
-  {
-    id: "noviq",
-    group: "Products",
-    name: "NOVIQ",
-    description:
-      "Guides, systems and resources to help you learn, build and create.",
-    category: "DIGITAL RESOURCE STORE",
-    tags: ["PRODUCT", "EDUCATION", "WEB"],
-    category: "DIGITAL RESOURCE STORE",
-    tags: ["PRODUCT", "EDUCATION", "WEB"],
-    url: "https://noviq.ayushrathour.site",
-    status: "live",
-    featured: false,
-    visible: true,
-    order: 4,
   },
   {
     id: "plainly",
@@ -84,7 +68,7 @@ const projects = [
     status: "live",
     featured: true,
     visible: true,
-    order: 5,
+    order: 4,
   },
   {
     id: "devlog",
@@ -100,7 +84,7 @@ const projects = [
     status: "demo",
     featured: false,
     visible: true,
-    order: 6,
+    order: 5,
   },
   {
     id: "python-utilities",
@@ -116,7 +100,7 @@ const projects = [
     status: "source_code",
     featured: false,
     visible: true,
-    order: 7,
+    order: 6,
   },
   {
     id: "c-projects",
@@ -132,7 +116,7 @@ const projects = [
     status: "source_code",
     featured: false,
     visible: true,
-    order: 8,
+    order: 7,
   },
 ];
 

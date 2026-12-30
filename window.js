@@ -82,20 +82,19 @@
   };
   // [URL match, icon, tile color]; the first match wins
   const APPS = [
-    ["noviq.", "bag", "#7c5cff"],
-    ["fintrack.", "wallet", "#16895a"],
+    ["techbrief.", "globe", "#0f766e"],
     ["readscape.", "book", "#12141a"],
+    ["fintrack.", "wallet", "#16895a"],
     ["plainly.", "pen", "#d9622b"],
     ["devlog.", "book", "#2563c9"],
-    ["techbrief.", "globe", "#0f766e"],
     ["python-projects", "code", "#2f6f9f"],
     ["c-projects", "code", "#56627a"],
-    ["github.com/ayush-rathour/", "code", "#6e40c9"],
     ["github.com", "github", "#24292f"],
+    ["github.com/ayush-rathour/", "code", "#6e40c9"],
+    ["//ayushrathour.site", "person", "#1b2a4a"],
     ["instagram.com", "instagram", "#c93577"],
     ["linkedin.com", "linkedin", "#0a66c2"],
     ["mailto:", "mail", "#c02f34"],
-    ["//ayushrathour.site", "person", "#1b2a4a"],
   ];
   const appFor = (url) =>
     APPS.find(([match]) => url.includes(match)) || ["", "globe", "#1b2a4a"];
